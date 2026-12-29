@@ -13,7 +13,7 @@ export const siteConfig = {
     },
   },
   /** Placeholder business email — replace with the live partnerships inbox. */
-  contactEmail: "partnerships@northgateretailpartners.com",
+  contactEmail: "northgateretailpartners@gmail.com",
   location: {
     en: "Miami, FL · US Market Operations (Eastern Time)",
     es: "Miami, FL · Operaciones para el Mercado de EE. UU. (Hora del Este)",
