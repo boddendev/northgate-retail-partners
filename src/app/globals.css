@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0f1e36;
+  --navy-deep: #0a1628;
+  --slate: #334155;
+  --slate-muted: #64748b;
+  --surface: #f8fafc;
+  --white: #ffffff;
+  --line: #e2e8f0;
+  --accent: #0f766e;
+  --accent-hover: #0d5f59;
+  --accent-soft: #ccfbf1;
+  --steel: #1d4ed8;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-slate: var(--slate);
+  --color-muted: var(--slate-muted);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-steel: var(--steel);
+  --font-sans: var(--font-plus-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--slate);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #99f6e4;
+  color: var(--navy);
+}
+
+.site-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 30, 54, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 30, 54, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.section-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.nav-link:focus-visible,
+.lang-btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: var(--navy);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--navy);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.card-lift {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: #99f6e4;
+  box-shadow: 0 16px 40px rgba(15, 30, 54, 0.08);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: var(--navy);
+  padding: 0.75rem 0.875rem;
+  font-size: 0.95rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.field:hover {
+  border-color: #94a3b8;
+}
+
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+  outline: none;
+}
+
+.field-error {
+  border-color: #b91c1c;
+}
