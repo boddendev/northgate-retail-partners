@@ -5,18 +5,39 @@
 export const siteConfig = {
   name: "Northgate Retail Partners",
   shortName: "Northgate",
-  managingPartner: {
-    name: "Cesar Bodden",
+  commercialTeam: {
+    name: "Northgate Retail Partners",
     title: {
-      en: "Managing Partner",
-      es: "Socio Director",
+      en: "Direct commercial contact with our team",
+      es: "Contacto comercial directo con nuestro equipo",
     },
   },
-  /** Placeholder business email — replace with the live partnerships inbox. */
   contactEmail: "northgateretailpartners@gmail.com",
+  socialLinks: [
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/northgate-retail-partners/",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/northgate.retailpartners/",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/profile.php?id=61598035419886",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      href: "https://www.tiktok.com/@northgateretailpa",
+    },
+  ],
   location: {
-    en: "Miami, FL · US Market Operations (Eastern Time)",
-    es: "Miami, FL · Operaciones para el Mercado de EE. UU. (Hora del Este)",
+    en: "Serving US Brands & Suppliers · Remote Operations (EST)",
+    es: "Operaciones Remotas para Marcas y Proveedores de EE. UU. (EST)",
   },
 } as const;
 

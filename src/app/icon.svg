@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="9" fill="#0F1E36"/>
-  <path d="M20 7.5 23.2 12H16.8L20 7.5Z" fill="#0F766E"/>
-  <path d="M11.5 30.5V18.2C11.5 14.4 15.1 11.8 20 11.8C24.9 11.8 28.5 14.4 28.5 18.2V30.5" stroke="#F8FAFC" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M11.5 18.4H28.5" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M16.2 30.5V22.2C16.2 20.3 17.8 19.1 20 19.1C22.2 19.1 23.8 20.3 23.8 22.2V30.5" stroke="#F8FAFC" stroke-width="2.1" stroke-linecap="round"/>
+  <rect width="40" height="40" rx="6" fill="#111917"/>
+  <rect x="2.5" y="2.5" width="35" height="35" rx="4" stroke="#B87D3B" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M11 31V18.5C11 13.5 15 9.5 20 9.5C25 9.5 29 13.5 29 18.5V31" stroke="#F5F2EB" stroke-width="1.8" stroke-linecap="square"/>
+  <path d="M15.5 31V20.5C15.5 17.7 17.5 15.5 20 15.5C22.5 15.5 24.5 17.7 24.5 20.5V31" stroke="#D49B54" stroke-width="1.5" stroke-linecap="square"/>
+  <path d="M8.5 31H31.5" stroke="#B87D3B" stroke-width="1.4" stroke-linecap="square"/>
+  <rect x="19" y="6.5" width="2" height="2" fill="#D49B54"/>
 </svg>

@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Reveal } from "@/components/Reveal";
 import { buildInquiryMailto, submitInquiryToFormSubmit } from "@/lib/formsubmit";
 import { inquiryTypes, type InquiryType } from "@/lib/i18n";
 import { validateInquiry, type FieldErrors } from "@/lib/validation";
@@ -27,7 +28,16 @@ const initialForm: FormState = {
   companyFax: "",
 };
 
-export function InquirySection() {
+function createLocalReference(): string {
+  const token = Math.random().toString(36).slice(2, 7).toUpperCase();
+  return `NRP-${token}`;
+}
+
+type InquirySectionProps = {
+  selectedInquiryType?: InquiryType | "";
+};
+
+export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps) {
   const { t, locale } = useLanguage();
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -37,8 +47,15 @@ export function InquirySection() {
   const [reference, setReference] = useState("");
   const [formError, setFormError] = useState("");
   const [mailtoHref, setMailtoHref] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const errorCopy = useMemo(() => t.inquiry.errors, [t]);
+
+  useEffect(() => {
+    if (selectedInquiryType) {
+      setForm((current) => ({ ...current, inquiryType: selectedInquiryType }));
+    }
+  }, [selectedInquiryType]);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -50,6 +67,16 @@ export function InquirySection() {
       next[key] = errorCopy[key];
     });
     return next;
+  }
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(siteConfig.contactEmail);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,10 +109,8 @@ export function InquirySection() {
     );
 
     if (!submission.ok) {
-      setFormError(
-        submission.reason === "network" ? errorCopy.network : errorCopy.generic,
-      );
       setMailtoHref(buildInquiryMailto(result.data, locale));
+      setFormError(t.inquiry.deliveryError);
       setStatus("error");
       return;
     }
@@ -95,265 +120,388 @@ export function InquirySection() {
     setForm(initialForm);
   }
 
-  return (
-    <section id="contact" className="section-anchor bg-surface py-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
-          {t.inquiry.eyebrow}
-        </p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.035em] text-navy sm:text-4xl">
-          {t.inquiry.title}
-        </h2>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-slate">{t.inquiry.intro}</p>
+  const inputBase =
+    "mt-2 block min-h-12 w-full min-w-0 max-w-full rounded-sm border bg-[#F5F2EB]/60 px-3.5 py-3 text-[16px] sm:py-2.5 sm:text-[14.5px] text-[#121518] placeholder:text-[#5A6066]/65 nrp-input transition-[border-color,background-color,box-shadow] duration-200 focus:border-[#B87D3B] focus:bg-[#FAF8F3] focus:outline-none";
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_16px_40px_rgba(15,30,54,0.05)] sm:p-8">
-            {status === "success" ? (
-              <div className="py-6" role="status" aria-live="polite">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white">
-                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-                    <path
-                      d="M5 11.5 9 15.5 17 7"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+  return (
+    <section
+      id="contact"
+      className="bg-[#F5F2EB] pb-10 pt-14 sm:py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <Reveal>
+            <p className="nrp-editorial-label">
+              {t.inquiry.index}
+            </p>
+            <h2 className="mt-4 font-display text-[1.85rem] font-bold tracking-[-0.03em] leading-[1.12] text-[#121518] sm:text-[2.5rem]">
+              {t.inquiry.title}
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-[1.7] text-[#5A6066]">
+              {t.inquiry.intro}
+            </p>
+          </Reveal>
+        </div>
+
+        <div
+          className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 lg:grid-cols-12">
+            {/* Left 5 cols: Dark Editorial Correspondence Dossier */}
+            <Reveal delay={120} className="lg:col-span-5">
+            <aside className="nrp-card nrp-card-dark group relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[#16231F] bg-[#16231F] p-5 text-[#F5F2EB] sm:p-8 lg:p-10">
+              <div aria-hidden="true" className="nrp-panel-glow" />
+              <div className="relative">
+                <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#D49B54]">
+                  {t.inquiry.dossierHeading}
+                </p>
+
+                <dl className="mt-6 divide-y divide-[#F5F2EB]/12 border-y border-[#F5F2EB]/12">
+                  <div className="py-4">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9BA6A1]">
+                      {t.inquiry.partnerLabel}
+                    </dt>
+                    <dd className="mt-1.5 font-display font-bold tracking-[-0.03em] text-[1.25rem] text-[#F5F2EB]">
+                      {siteConfig.commercialTeam.name}
+                    </dd>
+                    <dd className="text-[13px] text-[#D49B54]">
+                      {siteConfig.commercialTeam.title[locale]}
+                    </dd>
+                  </div>
+
+                  <div className="py-4">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9BA6A1]">
+                      {t.inquiry.operationsLabel}
+                    </dt>
+                    <dd className="mt-1.5 text-[14px] leading-relaxed text-[#F5F2EB]/90">
+                      {siteConfig.location[locale]}
+                    </dd>
+                  </div>
+
+                  <div className="py-4">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9BA6A1]">
+                      {t.inquiry.emailLabel}
+                    </dt>
+                    <dd className="mt-1.5 flex min-w-0 flex-wrap items-center gap-3">
+                      <a
+                        href={`mailto:${siteConfig.contactEmail}`}
+                        className="max-w-full text-[13px] font-medium [overflow-wrap:anywhere] sm:text-[14px] text-[#F5F2EB] underline decoration-[#D49B54]/60 underline-offset-4 transition-colors hover:text-[#D49B54]"
+                      >
+                        {siteConfig.contactEmail}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="nrp-btn nrp-btn-small inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-[#F5F2EB]/20 px-3 py-2 sm:min-h-0 sm:px-2.5 sm:py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F5F2EB]/80 hover:border-[#D49B54] hover:text-[#D49B54]"
+                      >
+                        {copied ? t.inquiry.copiedEmail : t.inquiry.copyEmail}
+                      </button>
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-7">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] text-[#D49B54]">
+                    {t.inquiry.checklistHeading}
+                  </p>
+                  <ul className="mt-3.5 space-y-2.5 text-[13.5px] leading-[1.6] text-[#9BA6A1]">
+                    {t.inquiry.checklist.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span aria-hidden="true" className="mt-[10px] h-px w-3 shrink-0 bg-[#D49B54]" />
+                        <span className="min-w-0 flex-1">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-navy">
-                  {t.inquiry.successTitle}
-                </h3>
-                <p className="mt-3 max-w-lg text-sm leading-6 text-slate">
-                  {t.inquiry.successBody}
-                </p>
-                <p className="mt-4 text-sm text-muted">
-                  {t.inquiry.successRef}:{" "}
-                  <span className="font-semibold text-navy">{reference}</span>
-                </p>
-                <button
-                  type="button"
-                  className="btn-secondary mt-6 h-11 px-4 text-sm"
-                  onClick={() => {
-                    setStatus("idle");
-                    setReference("");
-                    setMailtoHref("");
-                  }}
-                >
-                  {t.inquiry.successAgain}
-                </button>
               </div>
-            ) : (
-              <form onSubmit={onSubmit} noValidate>
-                <h3 className="text-xl font-semibold tracking-[-0.03em] text-navy">
-                  {t.inquiry.formTitle}
-                </h3>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <Field
-                    id="fullName"
-                    label={t.inquiry.fullName}
-                    requiredLabel={t.inquiry.required}
-                    value={form.fullName}
-                    error={errors.fullName}
-                    onChange={(value) => update("fullName", value)}
-                    autoComplete="name"
-                  />
-                  <Field
-                    id="companyName"
-                    label={t.inquiry.companyName}
-                    requiredLabel={t.inquiry.required}
-                    value={form.companyName}
-                    error={errors.companyName}
-                    onChange={(value) => update("companyName", value)}
-                    autoComplete="organization"
-                  />
-                  <Field
-                    id="businessEmail"
-                    label={t.inquiry.businessEmail}
-                    requiredLabel={t.inquiry.required}
-                    type="email"
-                    value={form.businessEmail}
-                    error={errors.businessEmail}
-                    onChange={(value) => update("businessEmail", value)}
-                    autoComplete="email"
-                  />
-                  <div>
-                    <label htmlFor="inquiryType" className="mb-1.5 block text-sm font-medium text-navy">
-                      {t.inquiry.inquiryType}
-                      <span className="ml-1 text-accent">*</span>
-                    </label>
-                    <select
-                      id="inquiryType"
-                      className={`field ${errors.inquiryType ? "field-error" : ""}`}
-                      value={form.inquiryType}
-                      onChange={(event) =>
-                        update("inquiryType", event.target.value as FormState["inquiryType"])
-                      }
-                    >
-                      <option value="">{t.inquiry.inquiryTypePlaceholder}</option>
-                      {inquiryTypes.map((type) => (
-                        <option key={type} value={type}>
-                          {t.inquiry.inquiryTypes[type]}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.inquiryType ? (
-                      <p className="mt-1.5 text-sm text-red-700">{errors.inquiryType}</p>
-                    ) : null}
+
+              <p className="relative mt-8 border-t border-[#F5F2EB]/10 pt-5 text-[12px] leading-relaxed text-[#9BA6A1]">
+                {t.inquiry.privacyNote}
+              </p>
+            </aside>
+            </Reveal>
+
+            {/* Right 7 cols: Architectural Form */}
+            <Reveal delay={240} className="lg:col-span-7">
+            <div className="nrp-card nrp-form-card group h-full rounded-lg border border-[#121518]/14 bg-[#FAF8F3] p-5 shadow-[0_24px_60px_rgba(17,25,23,0.08)] sm:p-8 lg:p-10">
+              {status === "success" ? (
+                <div role="status" className="nrp-success flex h-full flex-col items-start justify-center py-8">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-sm border border-[#B87D3B]/40 bg-[#111917]">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+                      <path
+                        d="M5 12.5L9.5 17L19 7.5"
+                        stroke="#D49B54"
+                        strokeWidth="1.8"
+                        strokeLinecap="square"
+                        className="nrp-check-draw"
+                      />
+                    </svg>
                   </div>
-                  <div className="sm:col-span-2">
-                    <Field
-                      id="catalogUrl"
-                      label={t.inquiry.catalogUrl}
-                      optionalLabel={t.inquiry.catalogUrlOptional}
-                      value={form.catalogUrl}
-                      error={errors.catalogUrl}
-                      onChange={(value) => update("catalogUrl", value)}
-                      autoComplete="url"
+
+                  <h3 className="mt-6 font-display text-[1.75rem] font-bold tracking-[-0.03em] text-[#121518]">
+                    {t.inquiry.successTitle}
+                  </h3>
+                  <p className="mt-3 max-w-md text-[15px] leading-[1.7] text-[#5A6066]">
+                    {t.inquiry.successBody}
+                  </p>
+
+                  {reference && (
+                    <p className="mt-5 inline-flex max-w-full flex-wrap items-center gap-2 border border-[#121518]/12 bg-[#F5F2EB] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#121518]">
+                      <span className="text-[#B87D3B]">{t.inquiry.referenceLabel}:</span>
+                      <span>{reference}</span>
+                    </p>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStatus("idle");
+                      setReference("");
+                    }}
+                    className="mt-8 cursor-pointer border-b border-[#121518]/35 pb-1 text-[13.5px] font-medium text-[#121518] transition-colors hover:border-[#B87D3B] hover:text-[#8C5B24]"
+                  >
+                    {t.inquiry.sendAnother}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={onSubmit} noValidate className="nrp-form-in min-w-0 space-y-5">
+                  {/* Honeypot field for spam protection */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="companyFax">Company Fax</label>
+                    <input
+                      id="companyFax"
+                      name="companyFax"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.companyFax}
+                      onChange={(e) => update("companyFax", e.target.value)}
                     />
                   </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-navy">
-                      {t.inquiry.message}
-                      <span className="ml-1 text-accent">*</span>
+
+                  {status === "error" && Object.keys(errors).length > 0 && (
+                    <div
+                      role="alert"
+                      className="rounded-sm border border-[#9E3B2E]/35 bg-[#9E3B2E]/6 px-4 py-3 text-[13px] text-[#7D2B20]"
+                    >
+                      {t.inquiry.errorBanner}
+                    </div>
+                  )}
+
+                  {formError && (
+                    <div
+                      role="alert"
+                      className="rounded-sm border border-[#B87D3B]/45 bg-[#B87D3B]/10 p-4 text-[13.5px] text-[#121518]"
+                    >
+                      <p>{formError}</p>
+                      {mailtoHref && (
+                        <a
+                          href={mailtoHref}
+                          className="mt-3 inline-flex items-center gap-2 font-medium text-[#8C5B24] underline underline-offset-4"
+                        >
+                          <span>{t.inquiry.openMailto}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="fullName"
+                        className="block font-sans text-[12px] font-semibold uppercase leading-relaxed tracking-[0.06em] text-[#121518]/80"
+                      >
+                        {t.inquiry.fields.fullName} *
+                      </label>
+                      <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        required
+                        value={form.fullName}
+                        onChange={(e) => update("fullName", e.target.value)}
+                        placeholder={t.inquiry.fields.fullNamePlaceholder}
+                        className={`${inputBase} ${
+                          errors.fullName ? "border-[#9E3B2E]" : "border-[#121518]/18"
+                        }`}
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1.5 text-[12px] text-[#9E3B2E]">
+                          {errors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="companyName"
+                        className="block font-sans text-[12px] font-semibold uppercase leading-relaxed tracking-[0.06em] text-[#121518]/80"
+                      >
+                        {t.inquiry.fields.companyName} *
+                      </label>
+                      <input
+                        id="companyName"
+                        name="companyName"
+                        type="text"
+                        required
+                        value={form.companyName}
+                        onChange={(e) => update("companyName", e.target.value)}
+                        placeholder={t.inquiry.fields.companyNamePlaceholder}
+                        className={`${inputBase} ${
+                          errors.companyName ? "border-[#9E3B2E]" : "border-[#121518]/18"
+                        }`}
+                      />
+                      {errors.companyName && (
+                        <p className="mt-1.5 text-[12px] text-[#9E3B2E]">
+                          {errors.companyName}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="businessEmail"
+                        className="block font-sans text-[12px] font-semibold uppercase leading-relaxed tracking-[0.06em] text-[#121518]/80"
+                      >
+                        {t.inquiry.fields.businessEmail} *
+                      </label>
+                      <input
+                        id="businessEmail"
+                        name="businessEmail"
+                        type="email"
+                        required
+                        value={form.businessEmail}
+                        onChange={(e) => update("businessEmail", e.target.value)}
+                        placeholder={t.inquiry.fields.businessEmailPlaceholder}
+                        className={`${inputBase} ${
+                          errors.businessEmail ? "border-[#9E3B2E]" : "border-[#121518]/18"
+                        }`}
+                      />
+                      {errors.businessEmail && (
+                        <p className="mt-1.5 text-[12px] text-[#9E3B2E]">
+                          {errors.businessEmail}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="inquiryType"
+                        className="block font-sans text-[12px] font-semibold uppercase leading-relaxed tracking-[0.06em] text-[#121518]/80"
+                      >
+                        {t.inquiry.fields.inquiryType} *
+                      </label>
+                      <select
+                        id="inquiryType"
+                        name="inquiryType"
+                        required
+                        value={form.inquiryType}
+                        onChange={(e) =>
+                          update("inquiryType", e.target.value as "" | InquiryType)
+                        }
+                        className={`${inputBase} ${
+                          errors.inquiryType ? "border-[#9E3B2E]" : "border-[#121518]/18"
+                        }`}
+                      >
+                        <option value="">{t.inquiry.fields.inquiryTypePlaceholder}</option>
+                        {inquiryTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {t.inquiry.inquiryTypeLabels[type]}
+                          </option>
+                        ))}
+                      </select>
+                      {errors.inquiryType && (
+                        <p className="mt-1.5 text-[12px] text-[#9E3B2E]">
+                          {errors.inquiryType}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="catalogUrl"
+                      className="block font-sans text-[12px] font-semibold uppercase leading-relaxed tracking-[0.06em] text-[#121518]/80"
+                    >
+                      {t.inquiry.fields.catalogUrl}
+                    </label>
+                    <input
+                      id="catalogUrl"
+                      name="catalogUrl"
+                      type="url"
+                      value={form.catalogUrl}
+                      onChange={(e) => update("catalogUrl", e.target.value)}
+                      placeholder={t.inquiry.fields.catalogUrlPlaceholder}
+                      className={`${inputBase} ${
+                        errors.catalogUrl ? "border-[#9E3B2E]" : "border-[#121518]/18"
+                      }`}
+                    />
+                    {errors.catalogUrl && (
+                      <p className="mt-1.5 text-[12px] text-[#9E3B2E]">
+                        {errors.catalogUrl}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="message"
+                      className="block font-sans text-[12px] font-semibold uppercase leading-relaxed tracking-[0.06em] text-[#121518]/80"
+                    >
+                      {t.inquiry.fields.message} *
                     </label>
                     <textarea
                       id="message"
-                      rows={5}
-                      className={`field resize-y ${errors.message ? "field-error" : ""}`}
+                      name="message"
+                      rows={4}
+                      required
                       value={form.message}
-                      onChange={(event) => update("message", event.target.value)}
+                      onChange={(e) => update("message", e.target.value)}
+                      placeholder={t.inquiry.fields.messagePlaceholder}
+                      className={`${inputBase} resize-y ${
+                        errors.message ? "border-[#9E3B2E]" : "border-[#121518]/18"
+                      }`}
                     />
-                    <p className="mt-1.5 text-xs leading-5 text-muted">{t.inquiry.messageHint}</p>
-                    {errors.message ? (
-                      <p className="mt-1.5 text-sm text-red-700">{errors.message}</p>
-                    ) : null}
-                  </div>
-                </div>
-
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="companyFax">Fax</label>
-                  <input
-                    id="companyFax"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={form.companyFax}
-                    onChange={(event) => update("companyFax", event.target.value)}
-                  />
-                </div>
-
-                {formError ? (
-                  <div className="mt-4" role="alert">
-                    <p className="text-sm text-red-700">{formError}</p>
-                    {mailtoHref ? (
-                      <p className="mt-2 text-sm text-slate">
-                        {t.inquiry.errors.fallback}{" "}
-                        <a
-                          href={mailtoHref}
-                          className="font-medium text-accent underline-offset-4 hover:underline"
-                        >
-                          {t.inquiry.mailtoCta}
-                        </a>
+                    {errors.message && (
+                      <p className="mt-1.5 text-[12px] text-[#9E3B2E]">
+                        {errors.message}
                       </p>
-                    ) : null}
+                    )}
                   </div>
-                ) : null}
 
-                <button
-                  type="submit"
-                  className="btn-primary mt-6 h-12 px-5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
-                  disabled={status === "submitting"}
-                >
-                  {status === "submitting" ? t.inquiry.submitting : t.inquiry.submit}
-                </button>
-              </form>
-            )}
-          </div>
+                  <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+                    <button
+                      type="submit"
+                      disabled={status === "submitting"}
+                      className="nrp-btn group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-md text-center sm:w-auto bg-[#111917] px-6 py-3.5 text-[14px] font-semibold text-[#F5F2EB] hover:bg-[#1B2B26] disabled:cursor-not-allowed disabled:opacity-65"
+                    >
+                      <span>
+                        {status === "submitting"
+                          ? t.inquiry.submitting
+                          : t.inquiry.submit}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[#D49B54] transition-transform duration-200 group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </button>
 
-          <aside className="rounded-2xl bg-navy p-6 text-white sm:p-8">
-            <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-teal-200 uppercase">
-              {t.inquiry.contactTitle}
-            </p>
-            <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
-              {siteConfig.managingPartner.name}
-            </h3>
-            <p className="mt-1 text-sm text-slate-300">
-              {locale === "es"
-                ? siteConfig.managingPartner.title.es
-                : siteConfig.managingPartner.title.en}
-            </p>
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-xs font-semibold tracking-[0.12em] text-teal-200 uppercase">
-                {t.inquiry.contactLocationLabel}
-              </p>
-              <p className="mt-2 text-sm font-medium text-white">
-                {locale === "es" ? siteConfig.location.es : siteConfig.location.en}
-              </p>
+                    <a
+                      href={`mailto:${siteConfig.contactEmail}`}
+                      className="max-w-full py-2 text-center font-sans text-[12px] leading-relaxed [overflow-wrap:anywhere] text-[#5A6066] sm:py-0 sm:text-left underline decoration-[#B87D3B]/50 underline-offset-4 transition-colors hover:text-[#121518]"
+                    >
+                      {siteConfig.contactEmail}
+                    </a>
+                  </div>
+                </form>
+              )}
             </div>
-            <div className="mt-6 border-t border-white/10 pt-6">
-              <p className="text-xs font-semibold tracking-[0.12em] text-teal-200 uppercase">
-                {t.inquiry.contactEmailLabel}
-              </p>
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="mt-2 inline-block text-sm font-medium text-white underline-offset-4 hover:underline"
-              >
-                {siteConfig.contactEmail}
-              </a>
-            </div>
-            <p className="mt-8 text-sm leading-6 text-slate-300">{t.inquiry.contactNote}</p>
-          </aside>
+            </Reveal>
         </div>
       </div>
     </section>
   );
-}
-
-function Field({
-  id,
-  label,
-  value,
-  onChange,
-  error,
-  type = "text",
-  autoComplete,
-  requiredLabel,
-  optionalLabel,
-}: {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  error?: string;
-  type?: string;
-  autoComplete?: string;
-  requiredLabel?: string;
-  optionalLabel?: string;
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-navy">
-        {label}
-        {requiredLabel ? <span className="ml-1 text-accent">*</span> : null}
-        {optionalLabel ? (
-          <span className="ml-2 text-xs font-normal text-muted">{optionalLabel}</span>
-        ) : null}
-      </label>
-      <input
-        id={id}
-        type={type}
-        autoComplete={autoComplete}
-        className={`field ${error ? "field-error" : ""}`}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      />
-      {error ? <p className="mt-1.5 text-sm text-red-700">{error}</p> : null}
-    </div>
-  );
-}
-
-function createLocalReference(): string {
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\..+/, "");
-  const suffix = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return `NRP-${stamp}-${suffix}`;
 }
