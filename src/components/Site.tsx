@@ -6,7 +6,9 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { InquirySection } from "@/components/InquirySection";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { CompensationTransparency } from "@/components/CompensationTransparency";
 import { MarqueeBand } from "@/components/MarqueeBand";
+import { ModelComparison } from "@/components/ModelComparison";
 import { Navbar } from "@/components/Navbar";
 import { Onboarding } from "@/components/Onboarding";
 import { WorkShowcase } from "@/components/WorkShowcase";
@@ -29,6 +31,8 @@ export function Site() {
           <PartnershipModels
             onSelectModelForInquiry={(type) => setSelectedInquiryType(type)}
           />
+          <ModelComparison />
+          <CompensationTransparency />
           <BrandStandards />
           <Onboarding />
           <InquirySection selectedInquiryType={selectedInquiryType} />
