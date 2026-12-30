@@ -48,6 +48,7 @@ export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps
   const [formError, setFormError] = useState("");
   const [mailtoHref, setMailtoHref] = useState("");
   const [copied, setCopied] = useState(false);
+  const [reviewRequested, setReviewRequested] = useState(false);
 
   const errorCopy = useMemo(() => t.inquiry.errors, [t]);
 
@@ -99,17 +100,25 @@ export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps
       setReference(createLocalReference());
       setStatus("success");
       setForm(initialForm);
+      setReviewRequested(false);
       return;
     }
 
+    const payload = reviewRequested
+      ? {
+          ...result.data,
+          message: `${result.data.message}\n\n${t.inquiry.review.submissionNote}`,
+        }
+      : result.data;
+
     const submission = await submitInquiryToFormSubmit(
-      result.data,
+      payload,
       locale,
       form.companyFax,
     );
 
     if (!submission.ok) {
-      setMailtoHref(buildInquiryMailto(result.data, locale));
+      setMailtoHref(buildInquiryMailto(payload, locale));
       setFormError(t.inquiry.deliveryError);
       setStatus("error");
       return;
@@ -118,6 +127,23 @@ export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps
     setReference(createLocalReference());
     setStatus("success");
     setForm(initialForm);
+    setReviewRequested(false);
+  }
+
+  function handleRequestReview() {
+    setReviewRequested(true);
+    setForm((current) =>
+      current.message.trim()
+        ? current
+        : { ...current, message: t.inquiry.review.prefill },
+    );
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = document.getElementById("inquiry-form");
+    target?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    window.setTimeout(
+      () => document.getElementById("reviewRequested")?.focus({ preventScroll: true }),
+      reduceMotion ? 0 : 600,
+    );
   }
 
   const inputBase =
@@ -143,8 +169,65 @@ export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps
           </Reveal>
         </div>
 
+        {/* Free resource: catalog readiness & MAP protection review */}
+        <Reveal delay={80} className="mt-8 sm:mt-12">
+          <div
+            id="catalog-review"
+            className="grid grid-cols-1 gap-6 rounded-lg border border-[#B87D3B]/40 bg-[#FAF8F3] p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+          >
+            <div className="min-w-0 lg:col-span-7">
+              <p className="flex items-center gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#8C5B24]">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-[#B87D3B]" />
+                {t.inquiry.review.label}
+              </p>
+              <h3 className="mt-4 font-display text-[1.4rem] font-bold leading-[1.2] tracking-[-0.03em] text-[#121518] sm:text-[1.75rem]">
+                {t.inquiry.review.title}
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[#5A6066]">
+                {t.inquiry.review.body}
+              </p>
+              <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <button
+                  type="button"
+                  onClick={handleRequestReview}
+                  aria-pressed={reviewRequested}
+                  className="nrp-btn group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-md bg-[#111917] px-6 py-3.5 text-center text-[14px] font-semibold text-[#F5F2EB] hover:bg-[#1B2B26] sm:w-auto"
+                >
+                  <span>{reviewRequested ? t.inquiry.review.selected : t.inquiry.review.cta}</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-[#D49B54] transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    ↓
+                  </span>
+                </button>
+              </div>
+              <p className="mt-4 text-[12.5px] leading-relaxed text-[#5A6066]">
+                {t.inquiry.review.note}
+              </p>
+            </div>
+
+            <div className="min-w-0 border-t border-[#121518]/10 pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#B87D3B] sm:tracking-[0.2em]">
+                {t.inquiry.review.includesHeading}
+              </p>
+              <ul className="mt-2 divide-y divide-[#121518]/10">
+                {t.inquiry.review.includes.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 py-3 text-[13.5px] leading-[1.6] text-[#121518]/90"
+                  >
+                    <span aria-hidden="true" className="mt-[10px] h-px w-3 shrink-0 bg-[#B87D3B]" />
+                    <span className="min-w-0 flex-1">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+
         <div
-          className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 lg:grid-cols-12">
+          className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 lg:grid-cols-12">
             {/* Left 5 cols: Dark Editorial Correspondence Dossier */}
             <Reveal delay={120} className="lg:col-span-5">
             <aside className="nrp-card nrp-card-dark group relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-[#16231F] bg-[#16231F] p-5 text-[#F5F2EB] sm:p-8 lg:p-10">
@@ -262,7 +345,7 @@ export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps
                   </button>
                 </div>
               ) : (
-                <form onSubmit={onSubmit} noValidate className="nrp-form-in min-w-0 space-y-5">
+                <form id="inquiry-form" onSubmit={onSubmit} noValidate className="nrp-form-in min-w-0 scroll-mt-28 space-y-5">
                   {/* Honeypot field for spam protection */}
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="companyFax">Company Fax</label>
@@ -469,6 +552,27 @@ export function InquirySection({ selectedInquiryType = "" }: InquirySectionProps
                       </p>
                     )}
                   </div>
+
+                  <label
+                    htmlFor="reviewRequested"
+                    className={`flex min-w-0 cursor-pointer items-start gap-3 rounded-sm border px-4 py-3.5 transition-colors ${
+                      reviewRequested
+                        ? "border-[#B87D3B] bg-[#B87D3B]/8"
+                        : "border-[#121518]/14 bg-[#F5F2EB]/60 hover:border-[#B87D3B]/60"
+                    }`}
+                  >
+                    <input
+                      id="reviewRequested"
+                      name="reviewRequested"
+                      type="checkbox"
+                      checked={reviewRequested}
+                      onChange={(e) => setReviewRequested(e.target.checked)}
+                      className="mt-[3px] h-[18px] w-[18px] shrink-0 cursor-pointer rounded-[2px] accent-[#B87D3B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B87D3B]"
+                    />
+                    <span className="min-w-0 flex-1 text-[13.5px] leading-[1.6] text-[#121518]/90">
+                      {t.inquiry.review.checkbox}
+                    </span>
+                  </label>
 
                   <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
                     <button

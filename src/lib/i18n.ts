@@ -165,6 +165,99 @@ export const copy = {
         },
       ],
     },
+    comparison: {
+      index: "MODEL COMPARISON",
+      title: "Northgate vs. traditional stock-buying resellers.",
+      intro:
+        "Many distributors and resellers buy inventory upfront and resell it. Northgate Retail Partners works differently: we represent and distribute under written authorization, without purchasing stock in advance.",
+      tableLabel: "Comparison between Northgate Retail Partners and traditional stock-buying resellers",
+      criterionLabel: "Criterion",
+      northgateLabel: "Northgate Retail Partners",
+      traditionalLabel: "Traditional stock-buying resellers",
+      rows: [
+        {
+          criterion: "Inventory & upfront capital",
+          northgate:
+            "No upfront inventory purchase. Products stay with the brand or supplier until an order is placed.",
+          traditional:
+            "Buys stock in advance, so capital is committed to inventory before any sale.",
+        },
+        {
+          criterion: "Brand authorization",
+          northgate:
+            "Written brand authorization from day one, before any product is listed, shared, or introduced.",
+          traditional:
+            "Sourcing can run through several intermediaries, and the brand's direct authorization is not always documented.",
+        },
+        {
+          criterion: "Pricing & MAP",
+          northgate:
+            "Strict MAP compliance on the listings and promotions we manage, following the brand's pricing policies.",
+          traditional:
+            "Stock that must be sold can create pressure to discount, which may put MAP pricing at risk.",
+        },
+        {
+          criterion: "Fulfillment",
+          northgate:
+            "Commission-based representation, or authorized FBM fulfilled directly by the supplier.",
+          traditional:
+            "The reseller stores and ships the inventory it purchased.",
+        },
+        {
+          criterion: "Reporting & alignment",
+          northgate:
+            "Direct reporting to the brand or supplier, with scope and terms documented before launch.",
+          traditional:
+            "Alignment can be slower when the priority is moving purchased stock.",
+        },
+      ],
+      note:
+        "This comparison describes common differences between the two approaches. Practices vary from one reseller or distributor to another.",
+    },
+    compensation: {
+      index: "COMPENSATION TRANSPARENCY",
+      title: "How our compensation is structured and calculated.",
+      intro:
+        "Our compensation depends on the commercial model. The percentage, margin, or brokerage terms, how they are calculated, and when payment is due are agreed in writing before launch.",
+      basisLabel: "What it is based on",
+      calculationLabel: "How it is calculated",
+      items: [
+        {
+          code: "01",
+          title: "Commission-Based Brand Partner",
+          basis: "Verified completed sales attributed to the engagement, as defined in the written agreement.",
+          calculation:
+            "An agreed percentage of those sales. The rate, the sales it applies to, and the payment schedule are documented before work begins.",
+        },
+        {
+          code: "02",
+          title: "Authorized Supplier-Fulfilled FBM",
+          basis: "Orders completed under the wholesale terms agreed with the supplier.",
+          calculation:
+            "An agreed wholesale price or margin per order. Payment per order follows the terms confirmed with the supplier before launch.",
+        },
+        {
+          code: "03",
+          title: "B2B Commercial Brokerage",
+          basis: "Transactions completed between the supplier and an introduced buyer, under the written brokerage agreement.",
+          calculation:
+            "Any brokerage commission, what counts as a completed transaction, and when it is due are defined in writing before introductions begin.",
+        },
+      ],
+      principlesHeading: "What is agreed in writing",
+      principles: [
+        "No upfront retainers: compensation is tied to completed sales or the agreed commercial terms.",
+        "No hidden fees. Any cost outside the agreed compensation requires your prior approval.",
+        "Advertising or marketplace expenses remain subject to your approval.",
+        "Scope, authorization, MAP and brand policies, and each party's responsibilities are documented before launch.",
+      ],
+      reportingHeading: "What we report",
+      reporting: [
+        "Activity and sales related to the engagement, shared directly by our team.",
+        "The basis used to calculate compensation, consistent with the written agreement.",
+        "Any proposed expense or change, presented for your approval before it is applied.",
+      ],
+    },
     standards: {
       index: "BRAND STANDARDS",
       title: "Clear terms and direct accountability from the start.",
@@ -233,6 +326,26 @@ export const copy = {
       title: "Start a direct commercial conversation.",
       intro:
         "Share a brief overview of your brand, wholesale program, or distribution goals. Our team at Northgate Retail Partners reviews each inquiry directly. You can also email us at northgateretailpartners@gmail.com.",
+      review: {
+        label: "FREE REVIEW",
+        title: "Free Amazon Catalog Readiness & MAP Protection Review",
+        body:
+          "Before deciding on a partnership, you can ask our team for a written review of the catalog information you share. We look at how ready your catalog is for Amazon US and how your MAP policy is set up. There is no cost and no obligation.",
+        includesHeading: "What the review covers",
+        includes: [
+          "Catalog structure and product information readiness for Amazon US",
+          "Your MAP policy and reseller requirements, based on what you share",
+          "Your fulfillment setup and whether supplier-fulfilled orders are feasible",
+          "Which of our commercial models may fit your catalog, if any",
+        ],
+        cta: "Request the free review",
+        selected: "Free review added to your inquiry",
+        note: "Requested through this inquiry form. The review is an assessment, not a guarantee of sales or results.",
+        checkbox: "Include the free Amazon Catalog Readiness & MAP Protection Review with this inquiry.",
+        submissionNote: "Requested: Free Amazon Catalog Readiness & MAP Protection Review.",
+        prefill:
+          "I would like to request the free Amazon Catalog Readiness & MAP Protection Review for our catalog.",
+      },
       dossierHeading: "Direct Correspondence",
       partnerLabel: "Commercial Contact",
       operationsLabel: "Operations",
@@ -457,6 +570,99 @@ export const copy = {
         },
       ],
     },
+    comparison: {
+      index: "COMPARATIVA DE MODELOS",
+      title: "Northgate frente a los revendedores tradicionales que compran inventario.",
+      intro:
+        "Muchos distribuidores y revendedores compran inventario por adelantado para revenderlo. Northgate Retail Partners trabaja de otra forma: representamos y distribuimos bajo autorización escrita, sin comprar stock por adelantado.",
+      tableLabel: "Comparativa entre Northgate Retail Partners y los revendedores tradicionales que compran inventario",
+      criterionLabel: "Criterio",
+      northgateLabel: "Northgate Retail Partners",
+      traditionalLabel: "Revendedores tradicionales que compran inventario",
+      rows: [
+        {
+          criterion: "Inventario y capital inicial",
+          northgate:
+            "Sin compra de inventario por adelantado. Los productos permanecen con la marca o el proveedor hasta que se realiza un pedido.",
+          traditional:
+            "Compra stock por adelantado, por lo que compromete capital en inventario antes de cualquier venta.",
+        },
+        {
+          criterion: "Autorización de la marca",
+          northgate:
+            "Autorización escrita de la marca desde el primer día, antes de publicar, compartir o presentar cualquier producto.",
+          traditional:
+            "El abastecimiento puede pasar por varios intermediarios, y la autorización directa de la marca no siempre queda documentada.",
+        },
+        {
+          criterion: "Precios y MAP",
+          northgate:
+            "Cumplimiento estricto del MAP en los listados y promociones que gestionamos, siguiendo las políticas de precios de la marca.",
+          traditional:
+            "El stock que debe venderse puede generar presión para hacer descuentos, lo que puede poner en riesgo los precios MAP.",
+        },
+        {
+          criterion: "Despacho",
+          northgate:
+            "Representación a comisión o FBM autorizado con despacho directo desde el proveedor.",
+          traditional:
+            "El revendedor guarda y envía el inventario que compró.",
+        },
+        {
+          criterion: "Informes y alineación",
+          northgate:
+            "Informes directos a la marca o al proveedor, con el alcance y las condiciones documentados antes del lanzamiento.",
+          traditional:
+            "La alineación puede ser más lenta cuando la prioridad es dar salida al stock comprado.",
+        },
+      ],
+      note:
+        "Esta comparativa describe diferencias habituales entre ambos enfoques. Las prácticas varían de un revendedor o distribuidor a otro.",
+    },
+    compensation: {
+      index: "TRANSPARENCIA DE LA COMPENSACIÓN",
+      title: "Cómo se estructura y se calcula nuestra compensación.",
+      intro:
+        "Nuestra compensación depende del modelo comercial. El porcentaje, el margen o las condiciones de intermediación, su forma de cálculo y el momento de pago se acuerdan por escrito antes del lanzamiento.",
+      basisLabel: "En qué se basa",
+      calculationLabel: "Cómo se calcula",
+      items: [
+        {
+          code: "01",
+          title: "Socio de Marca a Comisión",
+          basis: "Ventas completadas y verificadas atribuidas al trabajo realizado, según lo definido en el acuerdo escrito.",
+          calculation:
+            "Un porcentaje acordado sobre esas ventas. La tasa, las ventas a las que se aplica y el calendario de pago se documentan antes de comenzar.",
+        },
+        {
+          code: "02",
+          title: "FBM Mayorista Autorizado con Despacho Directo",
+          basis: "Pedidos completados bajo las condiciones mayoristas acordadas con el proveedor.",
+          calculation:
+            "Un precio mayorista o margen acordado por pedido. El pago por pedido sigue las condiciones confirmadas con el proveedor antes del lanzamiento.",
+        },
+        {
+          code: "03",
+          title: "Intermediación Comercial B2B",
+          basis: "Transacciones completadas entre el proveedor y un comprador presentado, según el acuerdo de intermediación por escrito.",
+          calculation:
+            "Cualquier comisión de intermediación, qué se considera una transacción completada y cuándo se paga se definen por escrito antes de realizar presentaciones.",
+        },
+      ],
+      principlesHeading: "Lo que se acuerda por escrito",
+      principles: [
+        "Sin pagos iniciales por adelantado: la compensación está ligada a ventas completadas o a las condiciones comerciales acordadas.",
+        "Sin cargos ocultos. Cualquier costo fuera de la compensación acordada requiere tu aprobación previa.",
+        "Los gastos de publicidad o del marketplace quedan sujetos a tu aprobación.",
+        "El alcance, la autorización, las políticas MAP y de marca y las responsabilidades de cada parte se documentan antes del lanzamiento.",
+      ],
+      reportingHeading: "Qué informamos",
+      reporting: [
+        "La actividad y las ventas relacionadas con el trabajo realizado, comunicadas directamente por nuestro equipo.",
+        "La base utilizada para calcular la compensación, conforme al acuerdo escrito.",
+        "Cualquier gasto o cambio propuesto, presentado para tu aprobación antes de aplicarlo.",
+      ],
+    },
     standards: {
       index: "ESTÁNDARES DE MARCA",
       title: "Condiciones claras y trato directo desde el inicio.",
@@ -525,6 +731,26 @@ export const copy = {
       title: "Inicia una conversación comercial directa.",
       intro:
         "Comparte un breve resumen de tu marca, programa mayorista u objetivos de distribución. Nuestro equipo de Northgate Retail Partners revisa directamente cada consulta. También puedes escribirnos a northgateretailpartners@gmail.com.",
+      review: {
+        label: "REVISIÓN GRATUITA",
+        title: "Revisión gratuita de preparación del catálogo para Amazon y protección MAP",
+        body:
+          "Antes de decidir una alianza, puedes pedir a nuestro equipo una revisión por escrito de la información de catálogo que compartas. Evaluamos qué tan preparado está tu catálogo para Amazon EE. UU. y cómo está definida tu política MAP. Sin costo y sin compromiso.",
+        includesHeading: "Qué incluye la revisión",
+        includes: [
+          "Estructura del catálogo y preparación de la información de producto para Amazon EE. UU.",
+          "Tu política MAP y tus requisitos para revendedores, según lo que compartas",
+          "Tu esquema de despacho y si es viable enviar pedidos directamente desde el proveedor",
+          "Cuál de nuestros modelos comerciales podría ajustarse a tu catálogo, si alguno",
+        ],
+        cta: "Solicitar la revisión gratuita",
+        selected: "Revisión gratuita añadida a tu consulta",
+        note: "Se solicita mediante este formulario de consulta. La revisión es una evaluación, no una garantía de ventas ni de resultados.",
+        checkbox: "Incluir en esta consulta la revisión gratuita de preparación del catálogo para Amazon y protección MAP.",
+        submissionNote: "Solicitud: revisión gratuita de preparación del catálogo para Amazon y protección MAP.",
+        prefill:
+          "Quisiera solicitar la revisión gratuita de preparación del catálogo para Amazon y protección MAP de nuestro catálogo.",
+      },
       dossierHeading: "Correspondencia Directa",
       partnerLabel: "Contacto Comercial",
       operationsLabel: "Operaciones",
