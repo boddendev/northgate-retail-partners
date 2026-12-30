@@ -1,137 +1,164 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageProvider";
-import type { Locale } from "@/lib/i18n";
-
-const links = [
-  { href: "#models", key: "models" as const },
-  { href: "#standards", key: "standards" as const },
-  { href: "#onboarding", key: "onboarding" as const },
-  { href: "#contact", key: "contact" as const },
-];
 
 export function Navbar() {
-  const { t, locale, setLocale } = useLanguage();
-  const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
-  function closeMenu() {
-    setOpen(false);
-  }
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+      let current = "";
+      for (const id of ["models", "standards", "onboarding", "contact"]) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 140) {
+          current = "#" + id;
+        }
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [menuOpen]);
+
+  const navLinks = [
+    { href: "#models", label: t.nav.models },
+    { href: "#standards", label: t.nav.standards },
+    { href: "#onboarding", label: t.nav.onboarding },
+    { href: "#contact", label: t.nav.contact },
+  ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-md">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-navy focus:px-3 focus:py-2 focus:text-sm focus:text-white"
-      >
-        {t.skipToContent}
-      </a>
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
-        <a href="#top" className="shrink-0" onClick={closeMenu}>
-          <Logo />
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow,border-color,padding] duration-300 ${
+        scrolled
+          ? "border-b border-[#121518]/12 bg-[#F5F2EB]/92 py-3 shadow-[0_8px_30px_rgba(17,25,23,0.05)] backdrop-blur-md"
+          : "border-b border-[#121518]/8 bg-[#F5F2EB]/80 py-4 backdrop-blur-sm"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 sm:px-6 md:gap-4 lg:px-8">
+        <a
+          href="#top"
+          aria-label="Northgate Retail Partners"
+          className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B87D3B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F2EB]"
+        >
+          <Logo variant="light" size="sm" />
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
-          {links.map((link) => (
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          {navLinks.map((item) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="nav-link text-sm font-medium text-slate transition-colors hover:text-navy"
+              key={item.href}
+              href={item.href}
+              aria-current={activeSection === item.href ? "location" : undefined}
+              className="nrp-nav-link group inline-flex items-baseline whitespace-nowrap text-[13px] font-medium text-[#121518]/80 transition-colors hover:text-[#121518]"
             >
-              {t.nav[link.key]}
+              <span className="nrp-underline relative py-1">
+                {item.label}
+              </span>
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <LanguageToggle locale={locale} setLocale={setLocale} label={t.nav.language} />
-          <a href="#contact" className="btn-primary h-10 px-4 text-sm">
-            {t.nav.cta}
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+          <LanguageToggle />
+
+          <a
+            href="#contact"
+            className="nrp-btn group inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-[#111917] px-4 py-2 text-[13px] font-semibold text-[#F5F2EB] hover:bg-[#1B2B26]"
+          >
+            <span>{t.nav.cta}</span>
+            <span
+              aria-hidden="true"
+              className="text-[#D49B54] transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </a>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <LanguageToggle locale={locale} setLocale={setLocale} label={t.nav.language} />
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <LanguageToggle />
+
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-navy"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+            className="nrp-menu-button inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-[#121518]/15 bg-[#FAF8F3] text-[#121518]"
           >
-            <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              {open ? (
-                <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" strokeWidth="1.7" />
-              ) : (
-                <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="1.7" />
-              )}
-            </svg>
+            {menuOpen ? (
+              <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                <path
+                  d="M5 5L15 15M15 5L5 15"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+                <path
+                  d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            )}
           </button>
         </div>
       </div>
 
-      {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-white px-5 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Mobile">
-            {links.map((link) => (
+      {menuOpen && (
+        <div id="mobile-navigation" className="nrp-panel-in mt-3 max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-[#121518]/10 bg-[#F5F2EB] px-5 pb-4 pt-2 sm:px-6 lg:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col" aria-label="Mobile">
+            {navLinks.map((item) => (
               <a
-                key={link.href}
-                href={link.href}
-                className="rounded-md px-2 py-2.5 text-sm font-medium text-navy hover:bg-surface"
-                onClick={closeMenu}
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={activeSection === item.href ? "location" : undefined}
+                className="nrp-mobile-link flex min-h-12 w-full items-center justify-between gap-3 border-b border-[#121518]/8 py-3 text-base font-medium text-[#121518] aria-[current=location]:text-[#8C5B24]"
               >
-                {t.nav[link.key]}
+                <span>{item.label}</span>
+                <span aria-hidden="true" className="shrink-0 text-[#B87D3B]">→</span>
               </a>
             ))}
             <a
               href="#contact"
-              className="btn-primary mt-2 h-11 px-4 text-sm"
-              onClick={closeMenu}
+              onClick={() => setMenuOpen(false)}
+              className="nrp-btn group mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#111917] px-4 py-2.5 text-sm font-semibold text-[#F5F2EB]"
             >
-              {t.nav.cta}
+              <span>{t.nav.cta}</span>
+              <span aria-hidden="true" className="inline-block text-[#D49B54] transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
           </nav>
         </div>
-      ) : null}
+      )}
     </header>
-  );
-}
-
-function LanguageToggle({
-  locale,
-  setLocale,
-  label,
-}: {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  label: string;
-}) {
-  return (
-    <div
-      className="inline-flex rounded-md border border-line bg-surface p-0.5"
-      role="group"
-      aria-label={label}
-    >
-      {(["en", "es"] as const).map((code) => {
-        const active = locale === code;
-        return (
-          <button
-            key={code}
-            type="button"
-            className={`lang-btn min-w-9 rounded px-2 py-1 text-xs font-semibold tracking-wide uppercase transition-colors ${
-              active ? "bg-navy text-white" : "text-muted hover:text-navy"
-            }`}
-            aria-pressed={active}
-            onClick={() => setLocale(code)}
-          >
-            {code}
-          </button>
-        );
-      })}
-    </div>
   );
 }

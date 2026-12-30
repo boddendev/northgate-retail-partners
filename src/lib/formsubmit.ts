@@ -30,7 +30,7 @@ export async function submitInquiryToFormSubmit(
   locale: "en" | "es",
   honey: string,
 ): Promise<FormSubmitResult> {
-  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(siteConfig.contactEmail)}`;
+  const endpoint = `https://formsubmit.co/ajax/${siteConfig.contactEmail}`;
 
   try {
     const response = await fetch(endpoint, {

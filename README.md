@@ -1,8 +1,8 @@
 # Northgate Retail Partners
 
-B2B commercial website for Northgate Retail Partners: authorized Amazon brand partnership, FBM wholesale distribution, and B2B commercial brokerage.
+B2B commercial website for Northgate Retail Partners: commission-based Amazon brand representation, authorized supplier-fulfilled FBM wholesale, and B2B commercial brokerage.
 
-The production site is a static export intended for GitHub Pages at [https://boddendev.github.io/northgate-retail-partners/](https://boddendev.github.io/northgate-retail-partners/).
+The production site is a static export hosted at [https://northgate-retail-partners.netlify.app/](https://northgate-retail-partners.netlify.app/).
 
 ## Run locally
 
@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Update contact details
 
-Edit `src/config/site.ts`. The `contactEmail` value and managing partner name are read from that file across the site.
+Edit `src/config/site.ts`. The `contactEmail` value, commercial team copy, location, and social links are read from that file across the site.
 
 ## Static export
 
@@ -23,11 +23,7 @@ Edit `src/config/site.ts`. The `contactEmail` value and managing partner name ar
 npm run build
 ```
 
-This writes the static site to `out/`. For GitHub Pages, build with the project base path:
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/northgate-retail-partners npm run build
-```
+This writes the static site to `out/`, including Netlify `_headers`, `robots.txt`, `sitemap.xml`, and public images.
 
 ## Inquiry delivery
 
